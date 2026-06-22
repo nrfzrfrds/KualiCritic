@@ -1,0 +1,421 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Jun 22, 2026, 12:08:55 AM
+    Author     : user
+*/
+
+/* ============================================================
+   KualiCritic - shared stylesheet
+   CSS handles all visual styling (color, layout, spacing).
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #d85a30;
+    --primary-dark: #993c1d;
+    --teal: #1d9e75;
+    --teal-dark: #0f6e56;
+    --bg: #f7f5f0;
+    --card-bg: #ffffff;
+    --border: #e2ded3;
+    --text: #2c2c2a;
+    --text-muted: #5f5e5a;
+    --danger: #c0392b;
+    --danger-bg: #fcebeb;
+    --success: #1d7a4e;
+    --success-bg: #e9f7ef;
+    --warning-bg: #fdf3e0;
+    --warning-text: #8a5a05;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Top navigation ---------- */
+.navbar {
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.navbar .brand {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+.navbar .brand span {
+    color: #f2c5b3;
+}
+.navbar nav a {
+    color: #f2e6df;
+    margin-left: 18px;
+    font-size: 14px;
+    padding: 6px 4px;
+}
+.navbar nav a:hover, .navbar nav a.active {
+    color: #fff;
+    border-bottom: 2px solid #fff;
+    text-decoration: none;
+}
+.navbar .user-info {
+    color: #f2e6df;
+    font-size: 13px;
+    margin-left: 18px;
+}
+
+/* ---------- Layout containers ---------- */
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+}
+.auth-container {
+    max-width: 420px;
+    margin: 60px auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 30px;
+}
+.auth-container h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+    color: var(--primary-dark);
+}
+.auth-container .subtitle {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.page-header h1 {
+    font-size: 22px;
+    color: var(--primary-dark);
+}
+.page-header p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+}
+.card h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+    color: var(--text);
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+.dash-tile {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    transition: box-shadow .15s ease;
+}
+.dash-tile:hover {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    text-decoration: none;
+}
+.dash-tile .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+.dash-tile h3 {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+.dash-tile p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ---------- Forms ---------- */
+.form-group {
+    margin-bottom: 16px;
+}
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+input[type=text], input[type=email], input[type=password], input[type=number],
+select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+.field-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+.field-error {
+    font-size: 11px;
+    color: var(--danger);
+    margin-top: 4px;
+    display: none;
+}
+.form-row {
+    display: flex;
+    gap: 14px;
+}
+.form-row .form-group {
+    flex: 1;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+    text-decoration: none;
+}
+.btn-secondary {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+    background: #f1efe8;
+    text-decoration: none;
+}
+.btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #f0c4c4;
+}
+.btn-danger:hover {
+    background: #f7d6d6;
+    text-decoration: none;
+}
+.btn-sm {
+    padding: 5px 11px;
+    font-size: 12px;
+}
+.btn-block {
+    width: 100%;
+}
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* ---------- Tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+thead th {
+    text-align: left;
+    background: #f1efe8;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+tbody td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+tbody tr:hover {
+    background: #fbfaf7;
+}
+.table-actions {
+    white-space: nowrap;
+}
+.table-actions a, .table-actions button {
+    margin-right: 6px;
+}
+
+/* ---------- Badges / status pills ---------- */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge-available {
+    background: var(--success-bg);
+    color: var(--success);
+}
+.badge-unavailable {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+/* ---------- Star rating ---------- */
+.stars {
+    color: #e0a012;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.star-input {
+    display: flex;
+    gap: 4px;
+    font-size: 24px;
+    cursor: pointer;
+}
+.star-input span {
+    color: #d3d1c7;
+}
+.star-input span.selected {
+    color: #e0a012;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 11px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+.alert-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #f0c4c4;
+}
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid #b9e3c8;
+}
+.alert-warning {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    border: 1px solid #f0d49a;
+}
+.alert-warning .btn-row {
+    margin-top: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.review-card {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+}
+.review-card:last-child {
+    border-bottom: none;
+}
+.review-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.review-meta .who {
+    font-size: 13px;
+    font-weight: 600;
+}
+.review-meta .target {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.review-text {
+    font-size: 13px;
+    color: var(--text);
+    margin-top: 4px;
+}
+.review-date {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+@media (max-width: 720px) {
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
